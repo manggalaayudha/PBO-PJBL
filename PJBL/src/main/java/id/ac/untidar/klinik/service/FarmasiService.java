@@ -64,6 +64,7 @@ public class FarmasiService {
 
     public void selesaikanResep(String idResep) {
         Resep resep = repo.cariResep(idResep);
+
         if (resep == null)
             throw new IllegalArgumentException("Resep tidak ditemukan");
         if (!"MENUNGGU".equals(resep.getStatusSiap()))
@@ -71,22 +72,8 @@ public class FarmasiService {
         if (resep.getItems().isEmpty())
             throw new IllegalStateException("Resep tidak memiliki item obat");
 
-        // Gabungkan kebutuhan obat yang sama.
-        Map<Obat, Integer> kebutuhan = new LinkedHashMap<>();
-        for (ItemResep item : resep.getItems()) {
-            Obat obat = item.getObat();
-            if (katalog.cariObat(obat.getKodeObat()) != obat)
-                throw new IllegalStateException("Obat tidak terdaftar dalam katalog");
-            kebutuhan.merge(obat, item.getJumlah(), Math::addExact);
-        }
-
-        // Validasi seluruh stok sebelum mengurangi stok apa pun.
-        for (Map.Entry<Obat, Integer> data : kebutuhan.entrySet()) {
-            Obat obat = data.getKey();
-            if (!obat.isTersedia(data.getValue()))
-                throw new IllegalStateException(
-                    "Stok obat " + obat.getNama() + " tidak mencukupi");
-        }
+        Map<Obat, Integer> kebutuhan = hitungKebutuhan(resep);
+        validasiStok(kebutuhan);
 
         for (Map.Entry<Obat, Integer> data : kebutuhan.entrySet()) {
             data.getKey().kurangiStok(data.getValue());
@@ -95,5 +82,31 @@ public class FarmasiService {
         resep.ubahStatusSiap("SELESAI");
         notif.kirim("Pasien", "Resep " + idResep
             + " telah siap diambil di apotek.");
+    }
+
+    private Map<Obat, Integer> hitungKebutuhan(Resep resep) {
+        Map<Obat, Integer> kebutuhan = new LinkedHashMap<>();
+
+        for (ItemResep item : resep.getItems()) {
+            Obat obat = item.getObat();
+
+            if (katalog.cariObat(obat.getKodeObat()) != obat)
+                throw new IllegalStateException(
+                    "Obat tidak terdaftar dalam katalog");
+
+            kebutuhan.merge(obat, item.getJumlah(), Math::addExact);
+        }
+
+        return kebutuhan;
+    }
+
+    private void validasiStok(Map<Obat, Integer> kebutuhan) {
+        for (Map.Entry<Obat, Integer> data : kebutuhan.entrySet()) {
+            Obat obat = data.getKey();
+
+            if (!obat.isTersedia(data.getValue()))
+                throw new IllegalStateException(
+                    "Stok obat " + obat.getNama() + " tidak mencukupi");
+        }
     }
 }

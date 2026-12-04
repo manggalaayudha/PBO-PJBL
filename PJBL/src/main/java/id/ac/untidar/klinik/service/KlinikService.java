@@ -116,10 +116,14 @@ public class KlinikService {
             int biayaObat,
             Pembayaran metodeBayar) {
 
+        if ("SELESAI".equals(antrean.getStatus())) {
+            throw new IllegalStateException(
+                    "Tagihan sudah dibayar");
+        }
+
         int total = antrean.hitungTotalTagihan(biayaObat);
 
         if (metodeBayar.bayar(total)) {
-
             antrean.ubahStatus("SELESAI");
 
             notif.kirim(

@@ -68,7 +68,7 @@ public class KlinikServiceTest {
     }
 
     private static class Data {
-        final KlinikRepository repo = new MemoryKlinikRepository();
+        final KlinikRepository repo = new MemoryKlinikRepositori();
         final KlinikService service = new KlinikService(repo,
                 new NotifikasiKonsol("TEST KLINIK"));
         final Pasien pasien = new Pasien("RM-001", "Budi Santoso",

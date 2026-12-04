@@ -68,7 +68,7 @@ public class FarmasiServiceTest {
     }
 
     private static class Data {
-        final KlinikRepository repo = new MemoryKlinikRepository();
+        final KlinikRepository repo = new MemoryKlinikRepositori();
         final KatalogObat katalog = new KatalogObat("Apotek Utama");
         final FarmasiService service = new FarmasiService(repo, katalog,
                 new NotifikasiKonsol("TEST FARMASI"));
