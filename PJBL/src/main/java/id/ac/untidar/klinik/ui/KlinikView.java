@@ -237,6 +237,12 @@ public class KlinikView {
             System.out.println("Pembayaran gagal. Periksa uang atau polis.");
             return;
         }
+        cetakStruk(a, biayaObat, total, metode, uangDiterima);
+    }
+
+    private void cetakStruk(Antrean a, int biayaObat,
+            int total, Pembayaran metode, int uangDiterima) {
+
         System.out.println("\n================================");
         System.out.println("       STRUK PEMBAYARAN");
         System.out.println("================================");
@@ -247,11 +253,13 @@ public class KlinikView {
         System.out.println("Biaya obat   : Rp" + biayaObat);
         System.out.println("Total        : Rp" + total);
         System.out.println("Metode       : " + metode.getMetode());
+
         if (metode instanceof BayarTunai) {
             BayarTunai tunai = (BayarTunai) metode;
             System.out.println("Uang diterima: Rp" + uangDiterima);
             System.out.println("Kembalian    : Rp" + tunai.hitungKembalian(total));
         }
+
         System.out.println("Status       : LUNAS");
         System.out.println("================================");
     }

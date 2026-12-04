@@ -51,10 +51,12 @@ public class Obat {
         stok -= jumlah;
     }
 
-    public void tambahStok(int jumlah) {
-        if (jumlah <= 0)
-            throw new IllegalArgumentException("Jumlah penambahan harus > 0");
-        stok += jumlah;
-    }
+public void tambahStok(int jumlah) {
+    if (jumlah <= 0)
+        throw new IllegalArgumentException(
+            "Jumlah penambahan harus > 0");
+
+    stok = Math.addExact(stok, jumlah);
+}
 }
 

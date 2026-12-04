@@ -14,7 +14,7 @@ import id.ac.untidar.klinik.service.*;
 
 public class App {
     public static void main(String[] args) {
-        KlinikRepository repo = new MemoryKlinikRepository();
+        KlinikRepository repo = new MemoryKlinikRepositori();
         Notifikasi notif = new NotifikasiKonsol("INFO KLINIK");
         KatalogObat katalog = new KatalogObat("Apotek Utama");
         KlinikService klinikService = new KlinikService(repo, notif);
@@ -29,6 +29,9 @@ public class App {
                 new Obat("OB-02", "Amoxicillin", "3x1", 15000, 30));
         farmasiService.tambahObatKatalog(
                 new Obat("OB-03", "Vitamin C", "1x1", 5000, 40));
+        farmasiService.tambahObatKatalog(
+                new Obat("OB-04", "Vitamin AB", "1x1", 10000, 50));
+      
 
         KlinikView view = new KlinikView(klinikService, farmasiService,
                 repo, katalog, dokter);
